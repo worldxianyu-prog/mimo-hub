@@ -1,4 +1,4 @@
-# MiMo Model Hub
+## MiMo Model Hub
 
 基于小米 MiMo 全系列大模型的 Web 应用，集成对话、图像分析、语音合成、语音识别、语音克隆、语音设计等功能。
 
