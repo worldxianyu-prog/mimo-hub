@@ -4,14 +4,17 @@ import base64
 import json
 import time
 import requests
-from flask import Flask, render_template, request, jsonify, Response
+from flask import Flask, render_template, request, jsonify, Response, send_from_directory
 from config import MIMO_API_BASE, MIMO_API_KEY, MODELS, MAX_CONTENT_LENGTH, SECRET_KEY
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(__name__, static_folder=os.path.join(BASE_DIR, 'static'), template_folder=os.path.join(BASE_DIR, 'templates'))
 app.config['MAX_CONTENT_LENGTH'] = MAX_CONTENT_LENGTH
 app.secret_key = SECRET_KEY
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), 'data')
+DATA_DIR = os.path.join(BASE_DIR, 'data')
+if not os.access(BASE_DIR, os.W_OK):
+    DATA_DIR = '/tmp/mimo_data'
 os.makedirs(DATA_DIR, exist_ok=True)
 
 HEADERS = {

@@ -1,7 +1,7 @@
 import os
 
-MIMO_API_BASE = "https://token-plan-cn.xiaomimimo.com/v1"
-MIMO_API_KEY = "tp-cp17piw7me2axwsqff0upe70zaokl45x9d26z1uh3ue7ndi4"
+MIMO_API_BASE = os.environ.get("MIMO_API_BASE", "https://token-plan-cn.xiaomimimo.com/v1")
+MIMO_API_KEY = os.environ.get("MIMO_API_KEY", "tp-cp17piw7me2axwsqff0upe70zaokl45x9d26z1uh3ue7ndi4")
 
 MODELS = {
     "chat": "mimo-v2.5-pro",
